@@ -1,0 +1,99 @@
+/* ── Design tokens ─────────────────────────────────────────────────────────── */
+:root {
+  /* Spacing scale (4px base) */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-6: 24px;
+  --sp-8: 32px;
+  --sp-10: 40px;
+  --sp-12: 48px;
+
+  /* Colors — neutral */
+  --bg:          #f8f9fa;
+  --surface:     #ffffff;
+  --surface-2:   #f1f3f5;
+  --border:      #dee2e6;
+  --border-2:    #adb5bd;
+  --fg:          #212529;
+  --fg-muted:    #6c757d;
+  --fg-subtle:   #adb5bd;
+
+  /* Colors — semantic */
+  --primary:        #2563eb;
+  --primary-hover:  #1d4ed8;
+  --primary-fg:     #ffffff;
+  --destructive:    #dc2626;
+  --destructive-fg: #ffffff;
+
+  /* Status colors */
+  --status-open-bg:         #dbeafe;
+  --status-open-fg:         #1e40af;
+  --status-open-border:     #93c5fd;
+  --status-in-progress-bg:  #fef3c7;
+  --status-in-progress-fg:  #92400e;
+  --status-in-progress-border: #fcd34d;
+  --status-done-bg:         #d1fae5;
+  --status-done-fg:         #065f46;
+  --status-done-border:     #6ee7b7;
+
+  /* Error / success */
+  --error-bg:   #fee2e2;
+  --error-fg:   #dc2626;
+  --error-border: #fca5a5;
+  --success-bg: #d1fae5;
+  --success-fg: #065f46;
+
+  /* Typography */
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, Courier, monospace;
+
+  --text-xs:   0.75rem;   /* 12px */
+  --text-sm:   0.875rem;  /* 14px */
+  --text-base: 1rem;      /* 16px */
+  --text-lg:   1.125rem;  /* 18px */
+  --text-xl:   1.25rem;   /* 20px */
+  --text-2xl:  1.5rem;    /* 24px */
+
+  /* Borders */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.06), 0 1px 3px rgba(0,0,0,0.1);
+  --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -2px rgba(0,0,0,0.1);
+}
+
+/* ── Reset ─────────────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { font-size: 16px; }
+
+body {
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: 1.6;
+  color: var(--fg);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Focus ring ────────────────────────────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* ── Reduced motion ────────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
+
+/* ── Utility classes ───────────────────────────────────────────────────────── */
+.sr-only {
+  position: absolute; width: 1px; height: 1px;
+  padding: 0; margin: -1px; overflow: hidden;
+  clip: rect(0,0,0,0); white-space: nowrap; border-width: 0;
+}
