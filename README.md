@@ -102,6 +102,53 @@ To prove write permission, that check idempotently resets the
 Every finished run also persists its verdict, so `run_status <run_id>` still answers
 from a NEW coordinator session, and `list_runs` finds it when the run id is lost.
 
+## Frontend
+
+The issue-tracker frontend lives in `frontend/`. It is a React + TypeScript + Vite
+application compiled to a static asset bundle (`frontend/dist/`).
+
+### Install and build
+
+```bash
+cd frontend
+npm install
+npm run build        # outputs to frontend/dist/
+```
+
+Point the backend's `STATIC_DIR` env var at `frontend/dist` so it serves the compiled
+assets.
+
+### Development server (with API proxy)
+
+```bash
+cd frontend
+npm run dev          # starts at http://localhost:5173, proxies /api -> http://localhost:3000
+```
+
+### API base URL
+
+The frontend resolves the backend API base URL at **runtime** (never hardcoded):
+
+| Priority | Source | Example |
+|----------|--------|---------|
+| 1 | `?endpoint=` query param | `http://localhost:5173/?endpoint=http://myhost:3000/api/v1` |
+| 2 | `window.__API_BASE_URL__` global injected by host page | — |
+| 3 | Page's own origin + `/api/v1` (default) | Served from the backend → same-origin, no config needed |
+
+The resolved URL is shown in the header and footer of every page.
+
+### Components
+
+| Component | File | Contract |
+|-----------|------|----------|
+| `SummaryBar` | `src/components/SummaryBar.tsx` | `GET /api/v1/summary` |
+| `IssueList` | `src/components/IssueList.tsx` | `GET /api/v1/issues[?status=]` |
+| `IssueForm` | `src/components/IssueForm.tsx` | `POST /api/v1/issues` |
+| `IssueDetail` | `src/components/IssueDetail.tsx` | `GET /api/v1/issues/:id` |
+| `StatusControl` | `src/components/StatusControl.tsx` | `PATCH /api/v1/issues/:id/status` |
+| `CommentList` | `src/components/CommentList.tsx` | `GET /api/v1/issues/:id/comments` |
+| `CommentForm` | `src/components/CommentForm.tsx` | `POST /api/v1/issues/:id/comments` |
+
 ## License
 
 MIT-0. See `LICENSE`.
